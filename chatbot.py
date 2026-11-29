@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv()  # 从 .env 读取 API Key
 client = OpenAI(
     api_key=os.getenv("ARK_API_KEY"),
-    base_url="https://ark.cn-beijing.volces.com/api/v3/",
+    base_url="https://api.siliconflow.cn/v1",
 )
 def predict(message, history):
     # history:[(用户消息1, AI回复1), (用户消息2, AI回复2)]
@@ -16,7 +16,7 @@ def predict(message, history):
     messages.append({"role": "user", "content": message})
     reply = {"role": "assistant", "content": ""}
     for chunk in client.chat.completions.create(
-        model="deepseek-v4-flash-ga-260731",
+        model="deepseek-ai/DeepSeek-V3",
         messages=messages,
         stream=True,          # 打开流式输出
     ):
